@@ -1,17 +1,27 @@
+import { useState } from 'react';
 import { useHeistGame } from './hooks/useHeistGame';
+import { SplashScreen } from './components/SplashScreen';
 import { HeistPlanning } from './components/HeistPlanning';
 import { HeistExecution } from './components/HeistExecution';
 import { HeistResults } from './components/HeistResults';
 
 export const App = () => {
+  const [showSplash, setShowSplash] = useState(true);
   const { gameState, username, loading } = useHeistGame();
 
+  // Show splash screen first
+  if (showSplash) {
+    return <SplashScreen onEnterGame={() => setShowSplash(false)} />;
+  }
+
+  // Show loading state while game data loads
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen bg-gradient-to-br from-red-900 via-black to-gray-900">
         <div className="text-center">
-          <div className="text-6xl mb-4">🕵️</div>
+          <div className="text-6xl mb-4 animate-spin">🕵️</div>
           <div className="text-white text-xl">Planning the perfect heist...</div>
+          <div className="text-gray-400 text-sm mt-2">Loading game state...</div>
         </div>
       </div>
     );
